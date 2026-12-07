@@ -123,5 +123,30 @@ clever code you can't explain.
 
 ## Your notes
 
-_Replace this with: how to run your agent (and which model, if any), what was hard, what you would improve, and how
-you used AI tools._
+## Your notes
+
+### How to run
+1. Generate the store data (use your invitation email):
+   ```bash
+   python data/generate.py --me your.email@example.com
+   ```
+2. Install dependencies (Python 3.10+):
+   ```bash
+   pip install -r requirements.txt
+   ```
+3. Start Ollama locally with `qwen2.5:0.5b` (or set `LLM_BASE_URL`, `LLM_MODEL`, and `LLM_API_KEY` for any OpenAI-compatible endpoint) and run the test suite:
+   ```bash
+   LLM_MODEL=qwen2.5:0.5b python -m pytest -v
+   ```
+   *(All 32 tests—5 sample tests and 27 custom tests in `tests/my_conversations.json`—can be run with `pytest`.)*
+
+### What was hard
+- Getting a small local model (`qwen2.5:0.5b`) to reliably classify Hinglish requests, angry customers, and simple tracking messages without misrouting them (initially only 3/5 sample tests passed before adding few-shot examples and deterministic guardrails).
+- Designing the agent so that neither direct prompt injections in customer messages nor indirect injections in `order["note"]` can ever trigger `request_refund` without `approve()`.
+
+### What I would improve
+- Replace or supplement keyword-based guardrails (`ANGER_OR_HUMAN_KEYWORDS`, `REFUND_KEYWORDS`) with a stronger model or classifier so creative rephrasings, typos, and unseen Hinglish slang are handled more accurately.
+- Handle mid-conversation topic switches (e.g., a customer asking about one order ID and then switching to another) with explicit per-turn state tracking.
+
+### How I used AI tools
+- I used an AI coding assistant as a mentor and code reviewer to understand the hybrid architecture (separating LLM JSON extraction from deterministic Python policy, ownership, and `approve()` checks), debug Ollama/pytest issues, and brainstorm adversarial edge cases for `tests/my_conversations.json` and `RESEARCH.md`. I implemented, tested, and verified the code myself so I can explain every part of it.
