@@ -123,8 +123,6 @@ clever code you can't explain.
 
 ## Your notes
 
-## Your notes
-
 ### How to run
 1. Generate the store data (use your invitation email):
    ```bash
