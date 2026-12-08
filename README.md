@@ -132,10 +132,32 @@ clever code you can't explain.
    ```bash
    pip install -r requirements.txt
    ```
-3. Start Ollama locally with `qwen2.5:0.5b` (or set `LLM_BASE_URL`, `LLM_MODEL`, and `LLM_API_KEY` for any OpenAI-compatible endpoint) and run the test suite:
+3. Make sure Ollama is running. On Windows it usually runs as a background service; don't start a second `ollama serve` if the port is already in use.
+
+4. Choose a model that supports chat and tool calling, then download it if needed. For example:
    ```bash
+   ollama pull qwen2.5:0.5b
+   ```
+   You can use any compatible model name in place of `qwen2.5:0.5b`. Check installed models with `ollama list`.
+
+5. From the `support_agent` project directory, set `LLM_MODEL` to the model you chose, then run the smoke test and tests. In Windows PowerShell:
+   ```powershell
+   $env:LLM_MODEL = "qwen2.5:0.5b"
+   python llm.py
+   python -m pytest -v
+   ```
+   In Windows Command Prompt:
+   ```bat
+   set LLM_MODEL=qwen2.5:0.5b
+   python llm.py
+   python -m pytest -v
+   ```
+   In macOS/Linux Bash:
+   ```bash
+   LLM_MODEL=qwen2.5:0.5b python llm.py
    LLM_MODEL=qwen2.5:0.5b python -m pytest -v
    ```
+   Replace the model name in the commands with your installed model. To use an OpenAI-compatible endpoint other than Ollama, also set `LLM_BASE_URL` and `LLM_API_KEY`. The smoke test checks that the endpoint and model respond before pytest runs.
    *(All 32 tests—5 sample tests and 27 custom tests in `tests/my_conversations.json`—can be run with `pytest`.)*
 
 ### What was hard
